@@ -2,9 +2,9 @@
 
 ## Required on Unstop (R2: Prototype Submission, deadline 21 Dec 2026, 5:00 PM IST)
 
-- [ ] GitHub repo URL (push this workspace to a public GitHub repository)
-- [ ] Deployed URL (deploy to Vercel/Netlify and paste the public link)
-- [ ] LinkedIn post showcasing the project with **@mnm** tagged
+- [x] GitHub repo URL: **https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor** (public)
+- [x] Deployed URL: **https://tanmaytejasakinala-bit.github.io/adapted-ai-tutor/** (GitHub Pages, deployed from the `gh-pages` branch)
+- [ ] LinkedIn post showcasing the project with **@mnm** tagged (copy below — post it, then paste the post link on Unstop)
 
 ## Suggested LinkedIn post
 
@@ -21,9 +21,9 @@
 > ✅ Weekly WhatsApp report for parents with copy/share
 > ✅ No app install, works on low-end phones, under ₹20/student/month
 >
-> Built with Next.js 16, React 19 and a deterministic adaptive mastery engine (voice via Web Speech API, progress saved locally). Try the prototype: [paste deployed URL]
+> Built with Next.js 16, React 19 and a deterministic adaptive mastery engine (voice via Web Speech API, progress saved locally). Try the prototype: https://tanmaytejasakinala-bit.github.io/adapted-ai-tutor/
 >
-> Code: [paste GitHub repo URL]
+> Code: https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor
 >
 > Huge thanks to @mnm for the opportunity to build for real-world impact. Feedback welcome!
 >
@@ -31,13 +31,17 @@
 
 ## Before posting / submitting
 
-1. Deploy the app (e.g. Vercel) and verify the public URL loads the student chat.
-2. Push the code to GitHub and confirm the repo is public.
-3. Replace both `[paste ...]` placeholders in the LinkedIn post.
-4. Post on LinkedIn with **@mnm** mentioned (type `@mnm` and select the Makers Need More page so it tags properly).
-5. Submit the GitHub URL, deployed URL and LinkedIn post link on Unstop before the deadline.
+1. Post on LinkedIn with **@mnm** mentioned (type `@mnm` and select the Makers Need More page so it tags properly).
+2. Submit on Unstop: the GitHub URL, the deployed URL and the LinkedIn post link — all three before the deadline.
 
-## Verified locally
+## Deployment
 
-- `npm run build` passes.
-- Browser-tested full diagnostic → lesson → practice → summary flow, voice note, teacher dashboard and parent report at phone, tablet and desktop widths with no page errors, overflow, clipping or overlap.
+- `npm run build` — standard Next.js build for any Node host (Vercel works as-is).
+- `GITHUB_PAGES=1 npm run build` — static export into `out/` with basePath `/adapted-ai-tutor`, published on the `gh-pages` branch and served at the URL above.
+
+## Verified
+
+- `npm run build` passes (compiled clean, TypeScript clean, static pages 3/3).
+- Logic checks pass: doubt solver answers for fractions, linear equations, percentages and triangle angles; 5 diagnostic questions; 3 adaptive practice questions at low and high mastery; weakest/next concept selection.
+- Browser-tested full diagnostic → lesson → practice → summary flow, voice note, teacher dashboard with class insight and CSV export, and parent report with Share on WhatsApp — at phone, tablet and desktop widths, with zero page errors, console errors, overflow, clipping or overlap.
+- Verified live on the deployed URL: student diagnostic flow, teacher dashboard (class insight, mastery bars, Export CSV) and parent report (Copy report, Share on WhatsApp) at phone (390px) and desktop (1440px) widths.

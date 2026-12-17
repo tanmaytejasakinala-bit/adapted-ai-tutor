@@ -4,6 +4,8 @@ AdaptEd turns WhatsApp into a personalized, voice-first AI tutor that adapts eve
 
 Built for the **Adaptics Open Innovation Hackathon 2026 (Round 2 — Prototype Submission)**.
 
+**Live demo:** https://tanmaytejasakinala-bit.github.io/adapted-ai-tutor/
+
 ## What is working in this prototype
 
 - **Student chat (WhatsApp-style)** — guided onboarding, 2-minute adaptive diagnostic across 4 Class 8 Maths concepts, weakest-concept selection, 5-minute micro-lesson with worked example, 3-question adaptive practice, instant feedback with hints and explanations, and a 4-step progress bar.
@@ -28,6 +30,12 @@ Production build:
 ```bash
 npm run build
 npm run start
+```
+
+GitHub Pages deploy (static export with basePath `/adapted-ai-tutor`):
+
+```bash
+GITHUB_PAGES=1 npm run build   # outputs to out/, publish out/ on the gh-pages branch
 ```
 
 ## Demo walkthrough
