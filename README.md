@@ -1,6 +1,6 @@
 # AdaptEd — Your personal AI tutor on WhatsApp
 
-AdaptEd turns WhatsApp into a personalized, voice-first AI tutor that adapts every lesson to the learner's level and gives teachers a real-time map of class learning gaps — at under ₹20 per student per month.
+AdaptEd is a browser-based, voice-first adaptive math tutoring prototype designed to help Class 8 learners practice core concepts and help teachers identify learning gaps. A future WhatsApp integration and an affordability target of under ₹20 per student per month are design goals, not deployed services or verified pricing.
 
 Built for the **Adaptics Open Innovation Hackathon 2026 (Round 2 — Prototype Submission)**.
 
@@ -9,7 +9,7 @@ Built for the **Adaptics Open Innovation Hackathon 2026 (Round 2 — Prototype S
 ## What is working in this prototype
 
 - **Student chat (WhatsApp-style)** — guided onboarding, 2-minute adaptive diagnostic across 4 Class 8 Maths concepts, weakest-concept selection, 5-minute micro-lesson with worked example, 3-question adaptive practice, instant feedback with hints and explanations, and a 4-step progress bar.
-- **Free-text doubt solver** — students can type any maths doubt or tap a suggested prompt; AdaptEd solves fractions, linear equations, percentages and triangle-angle problems step by step.
+- **Free-text doubt solver** — students can type a supported maths doubt or tap a suggested prompt; the deterministic solver handles fractions, linear equations, percentages and triangle-angle problems step by step.
 - **Voice-first support** — "Play voice explanation" reads the lesson aloud (and can be stopped) using the browser Speech Synthesis API; the mic button simulates a student voice note and returns a simpler explanation.
 - **Mastery tracking** — per-concept mastery bars, XP, streak and lessons completed update live and persist in `localStorage`.
 - **Teacher dashboard** — class stats, class insight banner, class mastery by concept, student mastery table, students needing support, working "Assign practice" action and CSV export. The live student on this device appears as a live row.
@@ -18,8 +18,10 @@ Built for the **Adaptics Open Innovation Hackathon 2026 (Round 2 — Prototype S
 
 ## Run locally
 
+Use Node.js 22 LTS or newer and npm.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -73,6 +75,19 @@ AdaptEd_Round1_Adaptics_2026.pptx / .pdf   Round 1 pitch deck
 AdaptEd_Round1_Pitch_Script.md             Round 1 talk track and checklist
 R2_SUBMISSION.md                           Round 2 submission notes and LinkedIn post
 ```
+
+## Tests and contributions
+
+```bash
+npm test
+npm run build
+```
+
+The unit tests cover curriculum data, adaptive practice, mastery logic and arithmetic regression cases. See [CONTRIBUTING.md](CONTRIBUTING.md) for reproducible bug reports and suggested contribution areas.
+
+**Prototype limitations:** The chat is a browser simulation, not a live WhatsApp integration. The tutor uses a rule-based solver rather than a hosted LLM. Teacher data includes demo records; the app is not a production student information system. Do not use real student personal data when testing or reporting issues. Independent school adoption and learning gains have not yet been verified.
+
+**License status:** This repository is publicly visible, but a redistribution license is not yet specified. Contact the project owner before distributing or incorporating the code elsewhere.
 
 ## Roadmap
 
