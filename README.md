@@ -1,4 +1,6 @@
-# AdaptEd — Your personal AI tutor on WhatsApp
+# AdaptEd — Adaptive maths tutor prototype
+
+[![AdaptEd CI](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/actions/workflows/ci.yml/badge.svg)](https://github.com/tanmaytejasakinala-bit/adapted-ai-tutor/actions/workflows/ci.yml)
 
 AdaptEd is a browser-based, voice-first adaptive math tutoring prototype designed to help Class 8 learners practice core concepts and help teachers identify learning gaps. A future WhatsApp integration and an affordability target of under ₹20 per student per month are design goals, not deployed services or verified pricing.
 
@@ -75,6 +77,18 @@ AdaptEd_Round1_Adaptics_2026.pptx / .pdf   Round 1 pitch deck
 AdaptEd_Round1_Pitch_Script.md             Round 1 talk track and checklist
 R2_SUBMISSION.md                           Round 2 submission notes and LinkedIn post
 ```
+
+## Supported doubt-solver examples
+
+| Input | Expected result |
+| --- | --- |
+| `1/2 + 1/4` | `3/4` |
+| `3(x - 2) = 12` | `x = 6` |
+| `15% off 200` | `170` |
+| `Two angles of a triangle are 60° and 70°` | `50°` |
+| `Isosceles triangle with a vertex angle of 40°` | `70°` for each base angle |
+
+The solver is intentionally bounded: one operation between two fractions, simple integer linear equations, percentages, and the specified triangle-angle problems. It rejects undefined fractions, impossible triangles, and unsupported multi-step expressions rather than guessing a partial answer. Input is limited to 500 characters and six digits per uninterrupted numeric sequence. It is not a general-purpose maths engine.
 
 ## Tests and contributions
 
