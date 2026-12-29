@@ -13,7 +13,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,6 +36,34 @@ jobs:
           test -d out/_next
           grep -Fq '/adapted-ai-tutor/_next/' out/index.html
           touch out/.nojekyll
+      - name: Install isolated browser-test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/adapted-browser-tools" --no-save --package-lock=false --ignore-scripts playwright@1.66.0
+          "$RUNNER_TEMP/adapted-browser-tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Smoke test packaged demo in Chromium
+        env:
+          DEMO_BASE_URL: http://127.0.0.1:8123/adapted-ai-tutor/
+          SMOKE_OUTPUT_DIR: browser-smoke
+        run: |
+          mkdir -p "$RUNNER_TEMP/adapted-static-root"
+          cp -a out "$RUNNER_TEMP/adapted-static-root/adapted-ai-tutor"
+          python3 -m http.server 8123 --bind 127.0.0.1 --directory "$RUNNER_TEMP/adapted-static-root" > "$RUNNER_TEMP/adapted-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl -fsS "$DEMO_BASE_URL" > /dev/null; then break; fi
+            sleep 1
+          done
+          export PLAYWRIGHT_TOOL_DIR="$RUNNER_TEMP/adapted-browser-tools"
+          node scripts/browser-smoke.mjs
+      - name: Archive browser screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: adapted-browser-smoke
+          path: browser-smoke/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Archive verified static demo
         uses: actions/upload-artifact@v4
         with:
