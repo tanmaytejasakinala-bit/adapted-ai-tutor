@@ -39,8 +39,10 @@ npm run start
 GitHub Pages deploy (static export with basePath `/adapted-ai-tutor`):
 
 ```bash
-GITHUB_PAGES=1 npm run build   # outputs to out/, publish out/ on the gh-pages branch
+GITHUB_PAGES=1 npm run build   # outputs to out/
 ```
+
+On PowerShell, use `$env:GITHUB_PAGES = '1'; npm run build; Remove-Item Env:GITHUB_PAGES`. CI verifies both the normal production build and the static export, then attaches `adapted-pages-demo` to the run. See [deployment instructions](docs/deployment.md) for verification and publishing. The workflow does not automatically replace the existing hosted demo.
 
 ## Demo walkthrough
 
