@@ -1,0 +1,21 @@
+name: Maintenance audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Pin the verified toolkit commit, rather than following a moving branch.
+      - uses: tanmaytejasakinala-bit/-maintainer-toolkit@777ad18d5b75e2b41cfb5f3e6ed8a11c4a8887d8
+        with:
+          required-checks: readme,ci,tests
