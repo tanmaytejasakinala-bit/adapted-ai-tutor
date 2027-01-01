@@ -1,6 +1,9 @@
 name: Maintenance audit
 on:
   pull_request:
+  schedule:
+    - cron: "43 3 * * 1"
+  workflow_dispatch:
   push:
     branches: [main]
 permissions:
@@ -16,6 +19,10 @@ jobs:
         with:
           node-version: "22"
       # Pin the verified toolkit commit, rather than following a moving branch.
-      - uses: tanmaytejasakinala-bit/-maintainer-toolkit@777ad18d5b75e2b41cfb5f3e6ed8a11c4a8887d8
+      - uses: tanmaytejasakinala-bit/-maintainer-toolkit@5a7465856cc7268cd99f3499ba37e17466af91a0
         with:
           required-checks: readme,ci,tests
+      - name: Generate advisory maintenance report
+        uses: tanmaytejasakinala-bit/-maintainer-toolkit@5a7465856cc7268cd99f3499ba37e17466af91a0
+        with:
+          mode: report
