@@ -99,7 +99,7 @@ npm test
 npm run build
 ```
 
-The unit tests cover curriculum data, adaptive practice, mastery logic and arithmetic regression cases. See [CONTRIBUTING.md](CONTRIBUTING.md) for reproducible bug reports and suggested contribution areas.
+The unit tests cover curriculum data, adaptive practice, mastery logic and arithmetic regression cases. See [CONTRIBUTING.md](CONTRIBUTING.md) for reproducible bug reports and suggested contribution areas, and [CHANGELOG.md](CHANGELOG.md) for verified maintenance history.
 
 **Prototype limitations:** The chat is a browser simulation, not a live WhatsApp integration. The tutor uses a rule-based solver rather than a hosted LLM. Teacher data includes demo records; the app is not a production student information system. Do not use real student personal data when testing or reporting issues. Independent school adoption and learning gains have not yet been verified.
 
